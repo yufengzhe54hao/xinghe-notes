@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星河笔记 · 一个演示网站</title>
+<style>
+  :root{
+    --bg:#080b14;
+    --panel:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.12);
+    --text:#eaf0ff;
+    --muted:#8d9bb5;
+    --cyan:#37e0c8;
+    --violet:#7c8bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    line-height:1.7;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-20%;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(124,139,255,.25), transparent 45%),
+      radial-gradient(circle at 80% 20%, rgba(55,224,200,.18), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(255,120,200,.12), transparent 50%);
+    filter:blur(20px);
+    z-index:-1;
+  }
+  header{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(14px);
+    background:rgba(8,11,20,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{font-weight:700;letter-spacing:.5px;font-size:18px}
+  .logo span{
+    background:linear-gradient(90deg,var(--cyan),var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .nav ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--muted)}
+  .nav ul li{cursor:pointer;transition:color .2s}
+  .nav ul li:hover{color:var(--cyan)}
+  .btn{
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--text);
+    padding:9px 18px;border-radius:10px;
+    font-size:14px;cursor:pointer;
+    transition:.25s;
+  }
+  .btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--violet),var(--cyan));
+    border:none;color:#06101a;font-weight:700;
+  }
+  main{max-width:1100px;margin:0 auto;padding:0 24px}
+  .hero{padding:110px 0 70px;text-align:center}
+  .tag{
+    display:inline-block;
+    font-size:12.5px;letter-spacing:2px;
+    color:var(--cyan);
+    border:1px solid rgba(55,224,200,.35);
+    background:rgba(55,224,200,.08);
+    padding:5px 14px;border-radius:999px;
+    margin-bottom:26px;
+  }
+  h1{
+    font-size:clamp(32px,6vw,58px);
+    line-height:1.2;
+    letter-spacing:-.5px;
+    margin-bottom:20px;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--cyan),var(--violet),#ff8bd0);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);font-size:17px;max-width:620px;margin:0 auto 36px}
+  .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .actions .btn{padding:12px 26px;font-size:15px}
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+    padding:20px 0 80px;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px;
+    transition:.3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(140deg,rgba(124,139,255,.14),transparent 60%);
+    opacity:0;transition:.3s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(55,224,200,.4)}
+  .card:hover::after{opacity:1}
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;
+    display:grid;place-items:center;font-size:20px;
+    background:rgba(124,139,255,.16);
+    border:1px solid rgba(124,139,255,.3);
+    margin-bottom:16px;
+  }
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:30px;
+  }
+  .counter{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .counter strong{font-size:40px;font-variant-numeric:tabular-nums;color:var(--cyan)}
+  .muted{color:var(--muted);font-size:14px}
+  .bar{
+    height:8px;border-radius:99px;
+    background:rgba(255,255,255,.08);
+    overflow:hidden;margin-top:14px;
+  }
+  .bar i{
+    display:block;height:100%;width:0;
+    background:linear-gradient(90deg,var(--cyan),var(--violet));
+    border-radius:99px;transition:width .6s ease;
+  }
+  footer{
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:13px;
+    text-align:center;
+    padding:28px 24px 40px;
+  }
+  @media (max-width:640px){
+    .nav ul{display:none}
+    .hero{padding:70px 0 50px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="logo">星<span>河</span>笔记</div>
+    <ul>
+      <li data-scroll="cards">功能</li>
+      <li data-scroll="stats">数据</li>
+      <li data-scroll="about">关于</li>
+    </ul>
+    <button class="btn" id="themeBtn">切换主题</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="tag">DEMO · 单文件网站</div>
+    <h1>把零散想法，<br>变成<em>可检索的知识</em></h1>
+    <p class="sub">一个用 HTML / CSS / JS 纯手写、没有任何外部依赖的演示站点。点击按钮可以试试交互效果。</p>
+    <div class="actions">
+      <button class="btn primary" id="startBtn">开始记录</button>
+      <button class="btn" data-scroll="cards">看看功能</button>
+    </div>
+  </section>
+
+  <section class="cards" id="cards">
+    <div class="card">
+      <div class="ico">✦</div>
+      <h3>快速捕捉</h3>
+      <p>浏览器打开即用，输入框回车就能记下一条想法，自动带上时间戳。</p>
+    </div>
+    <div class="card">
+      <div class="ico">◈</div>
+      <h3>本地存储</h3>
+      <p>笔记保存在浏览器 localStorage 里，刷新页面也不会丢失。</p>
+    </div>
+    <div class="card">
+      <div class="ico">◇</div>
+      <h3>即时统计</h3>
+      <p>字数、条数实时更新，进度条直观展示记录累积情况。</p>
+    </div>
+  </section>
+
+  <section class="panel" id="stats">
+    <div class="counter">
+      <strong id="count">0</strong>
+      <span class="muted">条笔记</span>
+    </div>
+    <div class="muted">总计 <span id="words">0</span> 字 · 最近更新 <span id="updated">—</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
+      <input id="input" placeholder="写下一条想法，回车保存…"
+        style="flex:1;min-width:200px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:14px;outline:none">
+      <button class="btn primary" id="saveBtn">保存</button>
+      <button class="btn" id="clearBtn">清空</button>
+    </div>
+    <ul id="list" style="list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:10px"></ul>
+  </section>
+
+  <section class="panel" id="about">
+    <h3 style="margin-bottom:10px">关于这个页面</h3>
+    <p class="muted">这是一个约 200 行的演示网站，用来做问答演示：结构上分导航、首屏、功能卡片、交互面板和页脚；样式用 CSS 变量做主题，交互只有原生 JavaScript。你可以就它的布局、配色、代码实现随意提问。</p>
+  </section>
+</main>
+
+<footer>星河笔记 · 演示站点 · 本地单文件运行</footer>
+
+<script>
+  const KEY = 'demo-notes-v1';
+  const $ = id => document.getElementById(id);
+  let notes = JSON.parse(localStorage.getItem(KEY) || '[]');
+  let dark = true;
+
+  function render(){
+    $('list').innerHTML = notes.map((n,i)=>
+      `<li style="display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03)">
+         <span style="flex:1;font-size:14px">${escapeHtml(n.t)}</span>
+         <span class="muted" style="white-space:nowrap">${n.d}</span>
+         <button data-i="${i}" class="del" style="background:none;border:none;color:#ff7a9c;cursor:pointer;font-size:14px">删除</button>
+       </li>`).join('');
+    $('count').textContent = notes.length;
+    const total = notes.reduce((s,n)=>s+n.t.length,0);
+    $('words').textContent = total;
+    $('bar').style.width = Math.min(100, total/5) + '%';
+    $('updated').textContent = notes.length ? notes[0].d : '—';
+    document.querySelectorAll('.del').forEach(b=>{
+      b.onclick = ()=>{ notes.splice(+b.dataset.i,1); save(); };
+    });
+  }
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function save(){
+    localStorage.setItem(KEY, JSON.stringify(notes));
+    render();
+  }
+  function add(){
+    const v = $('input').value.trim();
+    if(!v) return;
+    const d = new Date();
+    const stamp = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    notes.unshift({t:v, d:stamp});
+    $('input').value = '';
+    save();
+  }
+  $('saveBtn').onclick = add;
+  $('input').addEventListener('keydown', e=>{ if(e.key==='Enter') add(); });
+  $('clearBtn').onclick = ()=>{ if(notes.length && confirm('确定清空全部笔记？')){ notes=[]; save(); } };
+  $('startBtn').onclick = ()=>{ $('input').focus(); window.scrollTo({top:$('stats').offsetTop-80,behavior:'smooth'}); };
+  document.querySelectorAll('[data-scroll]').forEach(el=>{
+    el.onclick = ()=> document.getElementById(el.dataset.scroll)
+      .scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  $('themeBtn').onclick = ()=>{
+    dark = !dark;
+    document.documentElement.style.setProperty('--bg', dark ? '#080b14' : '#f4f6fc');
+    document.documentElement.style.setProperty('--text', dark ? '#eaf0ff' : '#16203a');
+    document.documentElement.style.setProperty('--muted', dark ? '#8d9bb5' : '#5d6b86');
+    document.documentElement.style.setProperty('--panel', dark ? 'rgba(255,255,255,.045)' : 'rgba(20,30,60,.04)');
+    document.documentElement.style.setProperty('--line', dark ? 'rgba(255,255,255,.12)' : 'rgba(20,30,60,.14)');
+  };
+  render();
+</script>
+</body>
+</html>
